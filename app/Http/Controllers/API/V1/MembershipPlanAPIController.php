@@ -45,15 +45,15 @@ class MembershipPlanAPIController extends AppBaseController
 
         return $this->sendResponse($membershipPlans->toArray(), 'Membership Plans retrieved successfully.');
     }
-    
+
     public function details(Request $request) {
-        
+//        dd(Auth::user());
         $membership = Auth::user()->subscription;
 
         if (!empty($membership)) {
             $membership->load('subscriptionPlan');
         }
-        
+
         return $this->sendResponse($membership, 'Membership retrieved successfully');
     }
 }

@@ -105,7 +105,7 @@ class MemberRepository extends BaseRepository implements MemberRepositoryInterfa
     public function applyDynamicSearch($search, $query)
     {
         $query->when(! empty($search['search']), function (Builder $query) use ($search) {
-           
+
         });
 
         return $query;
@@ -139,6 +139,7 @@ class MemberRepository extends BaseRepository implements MemberRepositoryInterfa
             $input['password'] = Hash::make($input['password']);
             $input['member_id'] = $this->generateMemberId();
             $input['activation_code'] = uniqid();
+            $input['is_active'] = 1;
             $member = Member::create($input);
             if (! empty($input['image'])) {
                 $imagePath = Member::makeImage($input['image'], Member::IMAGE_PATH);

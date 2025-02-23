@@ -28,8 +28,10 @@ const TheHeader = (props) => {
             user.name += ' ' + user.last_name;
         }
         if (user.image_path) {
-            imageUrl = user.image_path;
+            const baseUrl = process.env.REACT_APP_API_URL || window.location.origin;
+            imageUrl = `${baseUrl}${user.image_path}`;
         }
+
     }
 
     const goToUserProfile = () => {

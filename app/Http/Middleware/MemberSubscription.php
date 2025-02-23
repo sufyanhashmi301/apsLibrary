@@ -33,13 +33,13 @@ class MemberSubscription
 //            throw new UnauthorizedException('Please verify your email.', 401);
 //        }
 
-        
-        if (! $member->subscription) {
-            return response()->json([
-                'message' => 'No active membership found',
-                'expired' => true
-            ], Response::HTTP_EXPECTATION_FAILED);
-        }
+
+//        if (! $member->subscription) {
+//            return response()->json([
+//                'message' => 'No active membership found',
+//                'expired' => true
+//            ], Response::HTTP_EXPECTATION_FAILED);
+//        }
 
         return $next($request);
     }
